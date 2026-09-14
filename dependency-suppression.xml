@@ -81,6 +81,25 @@
         <cve>CVE-2026-50011</cve>
         <cve>CVE-2026-50020</cve>
         <cve>CVE-2026-50560</cve>
+        <cve>CVE-2026-44891</cve>
+        <cve>CVE-2026-55831</cve>
+        <cve>CVE-2026-55833</cve>
+        <cve>CVE-2026-55851</cve>
+        <cve>CVE-2026-56745</cve>
+        <cve>CVE-2026-56746</cve>
+        <cve>CVE-2026-56817</cve>
+        <cve>CVE-2026-56819</cve>
+        <cve>CVE-2026-56820</cve>
+        <cve>CVE-2026-56821</cve>
+        <cve>CVE-2026-56822</cve>
+        <cve>CVE-2026-59898</cve>
+        <cve>CVE-2026-59899</cve>
+        <cve>CVE-2026-59900</cve>
+        <cve>CVE-2026-59901</cve>
+        <cve>CVE-2026-59919</cve>
+        <cve>CVE-2026-59920</cve>
+        <cve>CVE-2026-59921</cve>
+        <cve>CVE-2026-62380</cve>
     </suppress>
     <suppress until="2026-12-31">
         <notes><![CDATA[
@@ -162,6 +181,15 @@
    ]]></notes>
         <packageUrl regex="true">^pkg:maven/org\.jetbrains\.dokka/.*@.*$</packageUrl>
         <cve>CVE-2026-53914</cve>
+    </suppress>
+    <suppress until="2026-12-31">
+        <notes><![CDATA[
+   file name: freemarker-2.3.32.jar
+   Transitive dependency of Dokka (dokka-base) used only for HTML documentation
+   generation.
+   ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.freemarker/freemarker@.*$</packageUrl>
+        <cve>CVE-2026-84939</cve>
     </suppress>
 
 </suppressions>

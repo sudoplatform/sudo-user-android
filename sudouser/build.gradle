@@ -19,6 +19,7 @@ android {
         versionName "21.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: "true"
+        consumerProguardFiles "consumer-rules.pro"
     }
 
     testOptions {

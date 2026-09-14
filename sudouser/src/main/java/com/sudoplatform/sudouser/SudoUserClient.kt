@@ -492,7 +492,7 @@ class DefaultSudoUserClient(
         private const val SIGN_IN_PARAM_VALUE_CHALLENGE_TYPE_PLAY_INTEGRITY = "PLAY_INTEGRITY"
     }
 
-    override val version: String = "21.0.0"
+    override val version: String = "21.1.3"
 
     /**
      * [KeyManagerInterface] instance needed for cryptographic operations.
