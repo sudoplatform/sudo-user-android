@@ -18,9 +18,6 @@ import com.amplifyframework.api.ApiException
 import com.amplifyframework.api.aws.AWSApiPlugin
 import com.amplifyframework.api.aws.ApiAuthProviders
 import com.apollographql.apollo.api.Optional
-import com.appmattus.certificatetransparency.cache.AndroidDiskCache
-import com.appmattus.certificatetransparency.certificateTransparencyInterceptor
-import com.appmattus.certificatetransparency.loglist.LogListDataSourceFactory
 import com.sudoplatform.sudoconfigmanager.DefaultSudoConfigManager
 import com.sudoplatform.sudokeymanager.AndroidSQLiteStore
 import com.sudoplatform.sudokeymanager.KeyManagerFactory
@@ -37,14 +34,14 @@ import com.sudoplatform.sudouser.graphql.GlobalSignOutMutation
 import com.sudoplatform.sudouser.graphql.RegisterFederatedIdMutation
 import com.sudoplatform.sudouser.graphql.ResetMutation
 import com.sudoplatform.sudouser.graphql.type.RegisterFederatedIdInput
+import com.sudoplatform.sudouser.http.CertificateTransparencyInterceptorFactory
 import com.sudoplatform.sudouser.http.ConvertClientErrorsInterceptor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import org.json.JSONObject
-import java.time.Instant
-import java.time.temporal.ChronoUnit
 import java.util.Date
 import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
@@ -476,14 +473,13 @@ class DefaultSudoUserClient(
 
         private const val CONFIG_NAMESPACE_IDENTITY_SERVICE = "identityService"
         private const val CONFIG_NAMESPACE_FEDERATED_SIGN_IN = "federatedSignIn"
-        private const val CONFIG_NAMESPACE_CT_LOG_LIST_SERVICE = "ctLogListService"
+        private const val CONFIG_NAMESPACE_CT_LOG_LIST_SERVICE = CertificateTransparencyInterceptorFactory.CONFIG_NAMESPACE
 
         private const val CONFIG_REGION = "region"
         private const val CONFIG_POOL_ID = "poolId"
         private const val CONFIG_IDENTITY_POOL_ID = "identityPoolId"
         private const val CONFIG_API_URL = "apiUrl"
         private const val CONFIG_REFRESH_TOKEN_LIFETIME = "refreshTokenLifetime"
-        private const val CONFIG_LOG_LIST_URL = "logListUrl"
 
         private const val SIGN_IN_PARAM_NAME_USER_KEY_ID = "userKeyId"
         private const val SIGN_IN_PARAM_NAME_CHALLENGE_TYPE = "challengeType"
@@ -585,10 +581,11 @@ class DefaultSudoUserClient(
         var refreshTokenLifetime = identityServiceConfig.optInt(CONFIG_REFRESH_TOKEN_LIFETIME, 60)
 
         val authProvider = GraphQLAuthProvider(this)
-        val logListUrl = ctLogListServiceConfig?.getString(CONFIG_LOG_LIST_URL)
         if (apiClient !== null) {
             this.apiClient = apiClient
         } else {
+            val ctInterceptor =
+                CertificateTransparencyInterceptorFactory.create(context, ctLogListServiceConfig, this.logger)
             val graphqlConfig =
                 JSONObject(
                     """
@@ -617,7 +614,7 @@ class DefaultSudoUserClient(
                     .apiAuthProviders(authProviders)
                     .configureClient(
                         CONFIG_NAMESPACE_IDENTITY_SERVICE,
-                    ) { builder -> this.buildOkHttpClient(builder, context, logListUrl) }
+                    ) { builder -> this.buildOkHttpClient(builder, ctInterceptor) }
                     .build()
 
             apiCategory.addPlugin(awsApiPlugin)
@@ -1327,41 +1324,18 @@ class DefaultSudoUserClient(
     }
 
     /**
-     * Construct the [OkHttpClient] configured with the certificate transparency checking interceptor.
+     * Construct the [OkHttpClient], adding the certificate transparency checking interceptor
+     * from [CertificateTransparencyInterceptorFactory] if there is one.
      */
     private fun buildOkHttpClient(
         builder: OkHttpClient.Builder,
-        context: Context,
-        ctLogListUrl: String?,
+        ctInterceptor: Interceptor?,
     ): OkHttpClient.Builder {
-        val url = ctLogListUrl ?: "https://www.gstatic.com/ct/log_list/v3/"
-        this.logger.info("Using CT log list URL: $url")
-        val interceptor =
-            certificateTransparencyInterceptor {
-                setLogListDataSource(
-                    LogListDataSourceFactory.createDataSource(
-                        logListService = LogListDataSourceFactory.createLogListService(url),
-                        diskCache = AndroidDiskCache(context),
-                        now = {
-                            // Currently there's an issue where the new version of CT library invalidates the
-                            // cached log list if the log list timestamp is more than 24 hours old. This assumes
-                            // Google's log list and our mirror is updated every 24 hours which is not guaranteed.
-                            // We will override the definition of now to be 2 weeks in the past to be in
-                            // sync with our update interval. This override only impacts the calculation of cache
-                            // expiry in the CT library.
-                            Instant.now().minus(14, ChronoUnit.DAYS)
-                        },
-                    ),
-                )
-            }
-        val okHttpClient =
-            builder.apply {
-                addInterceptor(ConvertClientErrorsInterceptor())
+        builder.addInterceptor(ConvertClientErrorsInterceptor())
 
-                // Certificate transparency checking
-                addNetworkInterceptor(interceptor)
-            }
-        return okHttpClient
+        // Certificate transparency checking
+        ctInterceptor?.let { builder.addNetworkInterceptor(it) }
+        return builder
     }
 
     private fun invokeSignInStatusObservers(signInStatus: SignInStatus) {

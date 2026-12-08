@@ -126,7 +126,7 @@ dependencies {
     implementation 'com.sudoplatform:sudologging:6.0.0'
     implementation 'com.sudoplatform:sudoconfigmanager:9.0.0'
 
-    implementation 'com.appmattus.certificatetransparency:certificatetransparency-android:2.8.1'
+    implementation 'com.appmattus.certificatetransparency:certificatetransparency-android:2.8.20'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'

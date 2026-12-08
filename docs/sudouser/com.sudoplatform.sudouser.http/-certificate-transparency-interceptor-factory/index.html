@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>CertificateTransparencyInterceptorFactory</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+    <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js","js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../styles/font-jb-sans-auto.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer="defer"></script>
+</head>
+<body>
+    <div class="root">
+    <nav class="navigation theme-dark" id="navigation-wrapper">
+            <a class="library-name--link" href="../../../index.html">
+                    sudouser
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <div class="filter-section filter-section_loading" id="filter-section">
+                <button class="platform-tag platform-selector jvm-like" data-active=""
+                        data-filter=":sudouser:dokkaHtml/release">androidJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox">
+                    <div class="dropdown--header"><span>Platform filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close platform filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":sudouser:dokkaHtml/release"
+                                       data-filter=":sudouser:dokkaHtml/release"/>
+                                <span class="checkbox--icon"></span>
+                                androidJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </div>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </nav>
+        <div id="container">
+            <div class="sidebar" id="leftColumn">
+                <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                    <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                        data-role="dropdown-listbox">
+                        <div class="dropdown--header">
+                            <span>
+                                    sudouser
+                            </span>
+                            <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                                <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                            </button>
+                        </div>
+                        <div class="sidebar--inner" id="sideMenu"></div>
+                    </ul>
+                    <div class="dropdown--overlay"></div>
+                </div>
+            </div>
+            <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="sudouser::com.sudoplatform.sudouser.http/CertificateTransparencyInterceptorFactory///PointingToDeclaration//-815581206">
+  <div class="breadcrumbs"><a href="../../../index.html">sudouser</a><span class="delimiter">/</span><a href="../index.html">com.sudoplatform.sudouser.http</a><span class="delimiter">/</span><span class="current">CertificateTransparencyInterceptorFactory</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Certificate</span><wbr></wbr><span>Transparency</span><wbr></wbr><span>Interceptor</span><wbr></wbr><span><span>Factory</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sudouser:dokkaHtml/release"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">CertificateTransparencyInterceptorFactory</a></div><p class="paragraph">Creates the OkHttp network interceptor that Sudo Platform SDKs use for certificate transparency (CT) checking, so that every SDK in an app checks CT the same way and shares one log list.</p><p class="paragraph">Usage, where <code class="lang-kotlin">ctLogListServiceConfig</code> is the <a href="-c-o-n-f-i-g_-n-a-m-e-s-p-a-c-e.html">CONFIG_NAMESPACE</a> section of the Sudo Platform config, or null if there isn't one:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">CertificateTransparencyInterceptorFactory.create(context, ctLogListServiceConfig, logger)<br>    ?.let { okHttpClientBuilder.addNetworkInterceptor(it) }</code></pre><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><p class="paragraph">The interceptor must be added with <code class="lang-kotlin">addNetworkInterceptor</code>, because it inspects the TLS handshake of the connection.</p><p class="paragraph">Config keys in the <a href="-c-o-n-f-i-g_-n-a-m-e-s-p-a-c-e.html">CONFIG_NAMESPACE</a> section:</p><ul><li><p class="paragraph"><a href="-c-o-n-f-i-g_-e-f-f-e-c-t-i-v-e_-d-a-t-e_-l-o-g_-l-i-s-t_-u-r-l.html">CONFIG_EFFECTIVE_DATE_LOG_LIST_URL</a> (preferred): base URL serving <code class="lang-kotlin">log_list.zip</code> for clients that honour <a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-e-f-f-e-c-t-i-v-e_-d-a-t-e.html">CONFIG_LOG_LIST_EFFECTIVE_DATE</a>, such as this factory.</p></li><li><p class="paragraph"><a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-u-r-l.html">CONFIG_LOG_LIST_URL</a> (fallback, may be absent): base URL serving <code class="lang-kotlin">log_list.zip</code> for clients on the old clock (real time minus 14 days). It is only used if <a href="-c-o-n-f-i-g_-e-f-f-e-c-t-i-v-e_-d-a-t-e_-l-o-g_-l-i-s-t_-u-r-l.html">CONFIG_EFFECTIVE_DATE_LOG_LIST_URL</a> is missing or blank, which is the case for configs written before the service published that key. With that fallback, new installs lose CT once the service stops serving the list at this URL.</p></li><li><p class="paragraph">The section must have at least one of the two URL keys. If there is no section, Google's log list (<a href="-d-e-f-a-u-l-t_-l-o-g_-l-i-s-t_-u-r-l.html">DEFAULT_LOG_LIST_URL</a>) is used.</p></li><li><p class="paragraph"><a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-e-f-f-e-c-t-i-v-e_-d-a-t-e.html">CONFIG_LOG_LIST_EFFECTIVE_DATE</a> (optional): ISO-8601 instant, normally the <code class="lang-kotlin">log_list_timestamp</code> of the log list being served. Until a log list has been downloaded and validated, the CT library treats this as the current time when deciding whether a log list is too old. It must be no more than 70 days after the served list's timestamp.</p></li></ul><p class="paragraph">Behaviour:</p><ul><li><p class="paragraph">Returns null on Android 16 (API 36) and later, where the SDK does not apply its own CT checking.</p></li><li><p class="paragraph">The log list is downloaded at most once a day, during the first HTTPS request after a day has passed. That request waits for the download.</p></li><li><p class="paragraph">A newer valid log list from the server replaces the cached one at the next daily download. If the served list is older, unreadable or unavailable, the cached list keeps being used, however old it is.</p></li><li><p class="paragraph">Connections are never refused because of a log list problem. If the library has no usable log list (for example a new install whose download failed or was rejected), the connection is allowed without CT checking and a warning is logged. Connections are still refused when the certificate fails CT checking against a usable list.</p></li><li><p class="paragraph">Calls with the same URL and effective date share one interceptor, and so one log list data source, per process.</p></li></ul><p class="paragraph">No declaration in this file names the CT library's sealed <code class="lang-kotlin">LogListResult</code>, <code class="lang-kotlin">RawLogListResult</code> or <code class="lang-kotlin">VerificationResult</code> types, because the Dokka bundled with the Android Gradle Plugin (used for the published javadoc jar) cannot read them.</p><h4 class="">See also</h4><div class="table"><div class="table-row" data-filterable-current=":sudouser:dokkaHtml/release" data-filterable-set=":sudouser:dokkaHtml/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><span data-unresolved-link="com.sudoplatform.sudouser.http/LogListClock///PointingToDeclaration/"><span>Log</span><wbr></wbr><span>List</span><wbr></wbr><span><span>Clock</span></span></span></div></span></div><div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="">Properties</h2>
+        <div class="table"><a data-name="-329420917%2FProperties%2F-815581206" anchor-label="CONFIG_EFFECTIVE_DATE_LOG_LIST_URL" id="-329420917%2FProperties%2F-815581206" data-filterable-set=":sudouser:dokkaHtml/release"></a>
+          <div class="table-row" data-filterable-current=":sudouser:dokkaHtml/release" data-filterable-set=":sudouser:dokkaHtml/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-o-n-f-i-g_-e-f-f-e-c-t-i-v-e_-d-a-t-e_-l-o-g_-l-i-s-t_-u-r-l.html"><span>CONFIG_</span><wbr></wbr><span>EFFECTIVE_</span><wbr></wbr><span>DATE_</span><wbr></wbr><span>LOG_</span><wbr></wbr><span>LIST_</span><wbr></wbr><span>URL</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-329420917%2FProperties%2F-815581206"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sudouser:dokkaHtml/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-o-n-f-i-g_-e-f-f-e-c-t-i-v-e_-d-a-t-e_-l-o-g_-l-i-s-t_-u-r-l.html">CONFIG_EFFECTIVE_DATE_LOG_LIST_URL</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Config key for the log list URL for clients that honour <a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-e-f-f-e-c-t-i-v-e_-d-a-t-e.html">CONFIG_LOG_LIST_EFFECTIVE_DATE</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1623846815%2FProperties%2F-815581206" anchor-label="CONFIG_LOG_LIST_EFFECTIVE_DATE" id="-1623846815%2FProperties%2F-815581206" data-filterable-set=":sudouser:dokkaHtml/release"></a>
+          <div class="table-row" data-filterable-current=":sudouser:dokkaHtml/release" data-filterable-set=":sudouser:dokkaHtml/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-e-f-f-e-c-t-i-v-e_-d-a-t-e.html"><span>CONFIG_</span><wbr></wbr><span>LOG_</span><wbr></wbr><span>LIST_</span><wbr></wbr><span>EFFECTIVE_</span><wbr></wbr><span>DATE</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1623846815%2FProperties%2F-815581206"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sudouser:dokkaHtml/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-e-f-f-e-c-t-i-v-e_-d-a-t-e.html">CONFIG_LOG_LIST_EFFECTIVE_DATE</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Config key for the optional effective date of the served log list.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-624895420%2FProperties%2F-815581206" anchor-label="CONFIG_LOG_LIST_URL" id="-624895420%2FProperties%2F-815581206" data-filterable-set=":sudouser:dokkaHtml/release"></a>
+          <div class="table-row" data-filterable-current=":sudouser:dokkaHtml/release" data-filterable-set=":sudouser:dokkaHtml/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-u-r-l.html"><span>CONFIG_</span><wbr></wbr><span>LOG_</span><wbr></wbr><span>LIST_</span><wbr></wbr><span>URL</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-624895420%2FProperties%2F-815581206"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sudouser:dokkaHtml/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-o-n-f-i-g_-l-o-g_-l-i-s-t_-u-r-l.html">CONFIG_LOG_LIST_URL</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Config key for the base URL serving <code class="lang-kotlin">log_list.zip</code>, for clients on the old clock.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1634155118%2FProperties%2F-815581206" anchor-label="CONFIG_NAMESPACE" id="-1634155118%2FProperties%2F-815581206" data-filterable-set=":sudouser:dokkaHtml/release"></a>
+          <div class="table-row" data-filterable-current=":sudouser:dokkaHtml/release" data-filterable-set=":sudouser:dokkaHtml/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-o-n-f-i-g_-n-a-m-e-s-p-a-c-e.html"><span>CONFIG_</span><wbr></wbr><span>NAMESPACE</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1634155118%2FProperties%2F-815581206"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sudouser:dokkaHtml/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-o-n-f-i-g_-n-a-m-e-s-p-a-c-e.html">CONFIG_NAMESPACE</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Name of the Sudo Platform config section holding the CT log list settings.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1090296425%2FProperties%2F-815581206" anchor-label="DEFAULT_LOG_LIST_URL" id="1090296425%2FProperties%2F-815581206" data-filterable-set=":sudouser:dokkaHtml/release"></a>
+          <div class="table-row" data-filterable-current=":sudouser:dokkaHtml/release" data-filterable-set=":sudouser:dokkaHtml/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-d-e-f-a-u-l-t_-l-o-g_-l-i-s-t_-u-r-l.html"><span>DEFAULT_</span><wbr></wbr><span>LOG_</span><wbr></wbr><span>LIST_</span><wbr></wbr><span>URL</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1090296425%2FProperties%2F-815581206"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sudouser:dokkaHtml/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-d-e-f-a-u-l-t_-l-o-g_-l-i-s-t_-u-r-l.html">DEFAULT_LOG_LIST_URL</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Log list URL used when there is no <a href="-c-o-n-f-i-g_-n-a-m-e-s-p-a-c-e.html">CONFIG_NAMESPACE</a> config section.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="-1489576067%2FFunctions%2F-815581206" anchor-label="create" id="-1489576067%2FFunctions%2F-815581206" data-filterable-set=":sudouser:dokkaHtml/release"></a>
+          <div class="table-row" data-filterable-current=":sudouser:dokkaHtml/release" data-filterable-set=":sudouser:dokkaHtml/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create.html"><span><span>create</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1489576067%2FFunctions%2F-815581206"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":sudouser:dokkaHtml/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword">fun </span><a href="create.html"><span class="token function">create</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter ">ctLogListServiceConfig<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/org/json/JSONObject.html">JSONObject</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">logger<span class="token operator">: </span><span data-unresolved-link="com.sudoplatform.sudologging/Logger///PointingToDeclaration/">Logger</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="okhttp3/Interceptor///PointingToDeclaration/">Interceptor</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Creates a CT checking network interceptor.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+        <span>© 2026 Copyright</span>
+        <span class="pull-right">
+            <span>Generated by </span>
+            <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                <span>dokka</span>
+            </a>
+        </span>
+    </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
