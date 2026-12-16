@@ -10,6 +10,8 @@ import android.content.Context
 import com.appmattus.certificatetransparency.cache.DiskCache
 import com.appmattus.certificatetransparency.loglist.LogListService
 import com.appmattus.certificatetransparency.loglist.RawLogListResult
+import java.io.File
+import java.io.IOException
 import java.time.Duration
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -113,7 +115,7 @@ internal class SharedPreferencesLogListClockStore(
  * verification uses the real clock.
  *
  * Normally the clock returns the anchor: the timestamp of the newest log list the library has
- * validated (see [anchoringDiskCache]), or [floor] until one has been validated. The cached list
+ * validated (see [AnchoringDiskCache]), or [floor] until one has been validated. The cached list
  * is then always current, so the library neither re-downloads it nor refuses or disables checking
  * because it is old.
  *
@@ -121,6 +123,9 @@ internal class SharedPreferencesLogListClockStore(
  * (see [RefreshTrackingLogListService]), then returns the anchor again. This makes the library
  * fetch the served log list. If that list is newer and valid it is cached and becomes the anchor;
  * otherwise the library keeps using its cached list.
+ *
+ * A log list with a timestamp more than [FUTURE_SLACK] after real time never moves the anchor, because
+ * the anchor only moves forward and one in the future would make later, genuine lists look old.
  *
  * If there is no anchor or floor, the clock runs [DEFAULT_OFFSET] behind real time, which was the
  * previous behaviour.
@@ -149,6 +154,10 @@ internal class LogListClock(
 
     @Synchronized
     fun onListValidated(timestamp: Instant) {
+        if (timestamp.isAfter(realNow().plus(FUTURE_SLACK))) {
+            log("CT log list timestamp $timestamp is in the future, anchor not advanced")
+            return
+        }
         val current = store.anchor
         if (current == null || timestamp.isAfter(current)) {
             log("CT log list anchor advanced to $timestamp")
@@ -165,32 +174,85 @@ internal class LogListClock(
 
     companion object {
         val DEFAULT_OFFSET: Duration = Duration.ofDays(14)
+
+        /** How far ahead of real time a log list's timestamp can be and still move the anchor. */
+        val FUTURE_SLACK: Duration = Duration.ofDays(1)
     }
 }
 
 /**
- * Returns a [DiskCache] that tells [clock] the timestamp of each log list stored in it. The CT
- * library only stores a log list after verifying its signature and checking its age, so the
- * timestamp can be trusted.
- *
- * This is an anonymous object rather than a named class because the Dokka bundled with the Android
- * Gradle Plugin (used for the published javadoc jar) cannot read the CT library's sealed
- * `RawLogListResult` class, and fails when documenting a named class that implements [DiskCache].
+ * A [DiskCache] that tells [clock] the timestamp of each log list stored in it. The CT library only
+ * stores a log list after verifying its signature and checking its age, so the timestamp can be
+ * trusted.
  */
-internal fun anchoringDiskCache(
-    delegate: DiskCache,
-    clock: LogListClock,
-): DiskCache =
-    object : DiskCache {
-        override suspend fun get(): RawLogListResult? = delegate.get()
+internal class AnchoringDiskCache(
+    private val delegate: DiskCache,
+    private val clock: LogListClock,
+) : DiskCache {
+    override suspend fun get(): RawLogListResult? = delegate.get()
 
-        override suspend fun set(value: RawLogListResult) {
-            delegate.set(value)
-            if (value is RawLogListResult.Success) {
-                CertificateTransparency.parseLogListTimestamp(value.logList)?.let { clock.onListValidated(it) }
+    override suspend fun set(value: RawLogListResult) {
+        delegate.set(value)
+        if (value is RawLogListResult.Success) {
+            CertificateTransparency.parseLogListTimestamp(value.logList)?.let { clock.onListValidated(it) }
+        }
+    }
+}
+
+/**
+ * A [DiskCache] that stores the log list and its signature in [directory], using the same file
+ * names as the CT library's own `AndroidDiskCache`. Each file is written to a temporary file and
+ * then renamed, so a reader never sees a partly written file. Failures to read or write are not
+ * fatal: reading returns null, and a list that can't be written is used for this run only and
+ * downloaded again at the next start. A failed write is reported to [warn].
+ */
+internal class FileDiskCache(
+    private val directory: File,
+    private val warn: (String) -> Unit = {},
+) : DiskCache {
+    override suspend fun get(): RawLogListResult? =
+        synchronized(LOCK) {
+            try {
+                RawLogListResult.Success(
+                    File(directory, LOG_LIST_FILE).readBytes(),
+                    File(directory, SIGNATURE_FILE).readBytes(),
+                )
+            } catch (ignored: IOException) {
+                null
+            }
+        }
+
+    override suspend fun set(value: RawLogListResult) {
+        if (value !is RawLogListResult.Success) return
+        synchronized(LOCK) {
+            try {
+                directory.mkdirs()
+                write(File(directory, LOG_LIST_FILE), value.logList)
+                write(File(directory, SIGNATURE_FILE), value.signature)
+            } catch (e: IOException) {
+                warn("CT log list can't be saved in $directory, so it will be downloaded again at the next start: $e")
             }
         }
     }
+
+    private fun write(
+        file: File,
+        bytes: ByteArray,
+    ) {
+        val temp = File(file.parentFile, "${file.name}.tmp")
+        temp.writeBytes(bytes)
+        if (!temp.renameTo(file)) {
+            temp.delete()
+            throw IOException("Could not replace ${file.name}")
+        }
+    }
+
+    private companion object {
+        const val LOG_LIST_FILE = "loglist.json"
+        const val SIGNATURE_FILE = "loglist.sig"
+        val LOCK = Any()
+    }
+}
 
 /**
  * [LogListService] that tells [clock] when the CT library starts a download.
